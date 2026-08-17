@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تست فرم بدن | مسیر مناسب شما چیست؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF6F1;
+    --blush:#F3DFD8;
+    --rose:#C1685C;
+    --rose-deep:#9C4A42;
+    --plum:#5B3A46;
+    --gold:#BE9A5C;
+    --ink:#2C2320;
+    --line: rgba(44,35,32,0.12);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Vazirmatn', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body{
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(193,104,92,0.14), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(190,154,92,0.16), transparent 55%),
+      var(--ivory);
+  }
+  .wrap{
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    text-align:center;
+    margin-bottom: 22px;
+  }
+  .brand{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    letter-spacing:0.5px;
+    color:var(--rose-deep);
+    background:#fff;
+    border:1px solid var(--line);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  .brand:before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--gold);
+    display:inline-block;
+  }
+  h1{
+    font-weight:900;
+    font-size: clamp(26px, 6vw, 34px);
+    line-height:1.35;
+    color:var(--plum);
+  }
+  h1 span{color:var(--rose);}
+  .sub{
+    margin-top:10px;
+    font-size:15px;
+    color:#6b5a52;
+    line-height:1.9;
+  }
+
+  /* ---------- Progress ---------- */
+  .progress-track{
+    width:100%;
+    height:6px;
+    background:var(--blush);
+    border-radius:999px;
+    overflow:hidden;
+    margin: 22px 0 8px;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    border-radius:999px;
+    transition: width .5s cubic-bezier(.65,0,.35,1);
+  }
+  .progress-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:#8a766c;
+    margin-bottom: 10px;
+  }
+
+  /* ---------- Card / Stage ---------- */
+  .stage{
+    position:relative;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 24px;
+    box-shadow: 0 20px 50px -25px rgba(92,58,70,0.35);
+    position:relative;
+    overflow:hidden;
+  }
+  .card:before{
+    content:"";
+    position:absolute;
+    top:0; right:0;
+    width:120px; height:120px;
+    background: radial-gradient(circle, rgba(193,104,92,0.14), transparent 70%);
+  }
+
+  .q-eyebrow{
+    font-size:12px;
+    color:var(--gold);
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:10px;
+  }
+  .q-title{
+    font-size: clamp(19px, 4.4vw, 23px);
+    font-weight:700;
+    color:var(--plum);
+    line-height:1.6;
+    margin-bottom:22px;
+  }
+
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .opt{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    text-align:right;
+    width:100%;
+    background: var(--ivory);
+    border:1.5px solid var(--line);
+    border-radius:16px;
+    padding:16px 18px;
+    font-family:inherit;
+    font-size:15.5px;
+    color:var(--ink);
+    cursor:pointer;
+    transition: all .2s ease;
+  }
+  .opt:hover{
+    border-color: var(--rose);
+    background:#fff;
+    transform: translateY(-1px);
+  }
+  .opt:active{ transform: scale(0.98); }
+  .opt .dot{
+    width:10px;height:10px;border-radius:50%;
+    border:2px solid var(--rose);
+    flex-shrink:0;
+    transition: all .2s ease;
+  }
+  .opt.selected{
+    border-color: var(--rose-deep);
+    background: linear-gradient(90deg, #fff, var(--blush));
+  }
+  .opt.selected .dot{ background:var(--rose-deep); }
+
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:22px;
+  }
+  .btn-ghost{
+    background:none;
+    border:none;
+    font-family:inherit;
+    color:#8a766c;
+    font-size:14px;
+    cursor:pointer;
+    padding:8px;
+  }
+  .btn-ghost:disabled{ opacity:0.3; cursor:default; }
+  .btn-main{
+    background: linear-gradient(90deg, var(--rose-deep), var(--rose));
+    color:#fff;
+    border:none;
+    font-family:inherit;
+    font-weight:700;
+    font-size:15px;
+    padding:13px 26px;
+    border-radius:14px;
+    cursor:pointer;
+    box-shadow: 0 12px 24px -10px rgba(156,74,66,0.55);
+    transition: transform .15s ease;
+  }
+  .btn-main:hover{ transform: translateY(-1px); }
+  .btn-main:disabled{
+    opacity:0.35;
+    cursor:default;
+    box-shadow:none;
+    transform:none;
+  }
+
+  /* silhouette */
+  .silhouette-wrap{
+    display:flex;
+    justify-content:center;
+    margin: -4px 0 18px;
+  }
+  .silhouette-wrap svg{ width:90px; height:auto; }
+  .zone{ transition: fill .4s ease, opacity .4s ease; fill: var(--blush); }
+  .zone.lit{ fill: var(--rose); }
+
+  /* ---------- Intro ---------- */
+  .intro-figure{
+    display:flex;
+    justify-content:center;
+    margin-bottom: 6px;
+  }
+  .start-btn{
+    margin-top:26px;
+    width:100%;
+    background: linear-gradient(90deg, var(--rose-deep), var(--rose));
+    color:#fff;
+    border:none;
+    font-family:inherit;
+    font-weight:700;
+    font-size:16px;
+    padding:16px;
+    border-radius:16px;
+    cursor:pointer;
+    box-shadow: 0 16px 30px -12px rgba(156,74,66,0.55);
+  }
+  .trust-row{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:18px;
+    font-size:12px;
+    color:#8a766c;
+  }
+  .trust-row div{ display:flex; align-items:center; gap:5px;}
+
+  /* ---------- Result ---------- */
+  .result-tag{
+    display:inline-block;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--rose-deep);
+    background:var(--blush);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:14px;
+  }
+  .result-title{
+    font-size: clamp(22px, 5.5vw, 27px);
+    font-weight:900;
+    color:var(--plum);
+    line-height:1.5;
+    margin-bottom:14px;
+  }
+  .result-desc{
+    font-size:15px;
+    line-height:2;
+    color:#4c3d37;
+    margin-bottom: 18px;
+  }
+  .result-list{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .result-list li{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    font-size:14.5px;
+    color:#4c3d37;
+    line-height:1.8;
+    background:var(--ivory);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px 14px;
+  }
+  .result-list li b{ color:var(--rose-deep); flex-shrink:0; }
+
+  .match-bar-row{
+    margin-bottom:20px;
+  }
+  .match-bar-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:12.5px;
+    color:#8a766c;
+    margin-bottom:6px;
+  }
+  .match-bar{
+    height:9px;
+    border-radius:999px;
+    background:var(--blush);
+    overflow:hidden;
+  }
+  .match-bar-fill{
+    height:100%;
+    border-radius:999px;
+    background: linear-gradient(90deg, var(--gold), var(--rose-deep));
+    width:0%;
+    transition: width 1s cubic-bezier(.65,0,.35,1);
+  }
+
+  .cta-box{
+    background: linear-gradient(135deg, var(--plum), var(--rose-deep));
+    border-radius:18px;
+    padding:22px;
+    color:#fff;
+    text-align:center;
+    margin-top:6px;
+  }
+  .cta-box .ig-handle{
+    font-weight:900;
+    font-size:19px;
+    margin: 6px 0 14px;
+    direction:ltr;
+    display:inline-block;
+  }
+  .cta-box p{
+    font-size:13.5px;
+    opacity:0.9;
+    line-height:1.8;
+    margin-bottom:16px;
+  }
+  .ig-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#fff;
+    color:var(--rose-deep);
+    font-family:inherit;
+    font-weight:800;
+    font-size:15px;
+    text-decoration:none;
+    padding:13px 24px;
+    border-radius:14px;
+  }
+
+  .share-row{
+    display:flex;
+    gap:10px;
+    margin-top:14px;
+  }
+  .share-btn{
+    flex:1;
+    background:#fff;
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    padding:12px;
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+  }
+  .share-btn:hover{ border-color:var(--rose); }
+
+  .restart-link{
+    display:block;
+    text-align:center;
+    margin-top:18px;
+    font-size:13px;
+    color:#8a766c;
+    background:none;
+    border:none;
+    font-family:inherit;
+    cursor:pointer;
+    text-decoration:underline;
+    width:100%;
+  }
+
+  /* ---------- Disclaimer ---------- */
+  .disclaimer{
+    margin-top: 28px;
+    font-size:12px;
+    line-height:2;
+    color:#8a766c;
+    background:#fff;
+    border:1px dashed var(--line);
+    border-radius:16px;
+    padding:16px 16px;
+  }
+  .disclaimer b{ color:var(--rose-deep); }
+
+  footer{
+    text-align:center;
+    margin-top:26px;
+    font-size:11.5px;
+    color:#b7a89f;
+  }
+
+  .toast{
+    position:fixed;
+    bottom:24px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--plum);
+    color:#fff;
+    padding:12px 22px;
+    border-radius:999px;
+    font-size:13px;
+    opacity:0;
+    pointer-events:none;
+    transition: all .3s ease;
+    white-space:nowrap;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+
+  .fade-in{ animation: fadeIn .45s ease both; }
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">راهنمای اختصاصی کلینیک پیکرتراشی</div>
+    <h1 id="mainHeading">مسیر <span>فرم بدن</span> ایده‌آل خودت رو پیدا کن</h1>
+    <p class="sub">با پاسخ به چند سوال کوتاه، بفهم روش مناسب شرایط تو چیه؛ آمپول‌های چربی‌سوز یا جراحی پیکرتراشی لیپوماتیک.</p>
+  </header>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="disclaimer">
+    <b>⚠️ توجه مهم:</b> نتیجه‌ی این تست صرفاً یک راهنمای اولیه و آموزشی است و جایگزین ویزیت، معاینه‌ی حضوری و تشخیص پزشک متخصص نیست. تصمیم نهایی درباره‌ی هر روش درمانی یا جراحی، تنها باید توسط پزشک متخصص و پس از بررسی کامل شرایط سلامت شما گرفته شود.
+  </div>
+
+  <footer>ساخته‌شده برای آشنایی بیشتر با روش‌های پیکرتراشی · صرفاً جنبه‌ی اطلاع‌رسانی دارد</footer>
+</div>
+
+<div class="toast" id="toast">لینک کپی شد ✓</div>
+
+<script>
+(function(){
+
+  // ---------------- Data ----------------
+  const questions = [
+    {
+      key:"zone",
+      eyebrow:"سوال ۱ از ۶",
+      title:"بیشترین دغدغه‌ی شما کدوم قسمت از بدنه؟",
+      zoneLit:["belly"],
+      options:[
+        {label:"شکم و پهلو", value:"belly", zone:["belly"]},
+        {label:"بازوها", value:"arms", zone:["arms"]},
+        {label:"ران و ساق پا", value:"legs", zone:["legs"]},
+        {label:"کل بدن، به‌طور کلی", value:"full", zone:["belly","arms","legs"]},
+      ]
+    },
+    {
+      key:"fat",
+      eyebrow:"سوال ۲ از ۶",
+      title:"میزان چربی موضعی اضافه رو چطور توصیف می‌کنید؟",
+      options:[
+        {label:"کم؛ فقط یک برجستگی جزئی آزارم می‌ده", value:"low", score:{inj:2, surg:0}},
+        {label:"متوسط؛ با ورزش و رژیم هم زیاد کم نشده", value:"mid", score:{inj:1, surg:1}},
+        {label:"زیاد؛ حجم قابل توجهی هست", value:"high", score:{inj:0, surg:2}},
+      ]
+    },
+    {
+      key:"skin",
+      eyebrow:"سوال ۳ از ۶",
+      title:"وضعیت کشسانی و شل‌بودن پوست در اون ناحیه چطوره؟",
+      options:[
+        {label:"پوست سفت و کشسانه", value:"tight", score:{inj:2, surg:0}},
+        {label:"کمی افتادگی داره", value:"mild", score:{inj:1, surg:1}},
+        {label:"افتادگی محسوس و قابل توجه", value:"loose", score:{inj:0, surg:2}},
+      ]
+    },
+    {
+      key:"history",
+      eyebrow:"سوال ۴ از ۶",
+      title:"سابقه‌ی کاهش وزن زیاد یا بارداری داشتید؟",
+      options:[
+        {label:"بله، تغییرات وزنی زیادی داشتم", value:"yes", score:{inj:0, surg:2}},
+        {label:"نه، وزنم نسبتاً ثابت بوده", value:"no", score:{inj:1, surg:0}},
+      ]
+    },
+    {
+      key:"downtime",
+      eyebrow:"سوال ۵ از ۶",
+      title:"چقدر برای دوره‌ی نقاهت و ریکاوری وقت و تحمل دارید؟",
+      options:[
+        {label:"ترجیح می‌دم اصلاً وقفه‌ای تو زندگیم نیفته", value:"none", score:{inj:2, surg:0}},
+        {label:"چند روز ریکاوری برام اوکیه", value:"some", score:{inj:1, surg:1}},
+        {label:"برام مهم نیست، دنبال نتیجه‌ی جدی‌ترم", value:"long", score:{inj:0, surg:2}},
+      ]
+    },
+    {
+      key:"goal",
+      eyebrow:"سوال ۶ از ۶",
+      title:"هدف نهایی‌تون از این تغییر چیه؟",
+      options:[
+        {label:"کمی سبک‌تر و فرم‌گرفته‌تر بشم", value:"light", score:{inj:2, surg:0}},
+        {label:"سفتی و فرم‌دهی محسوس می‌خوام", value:"toned", score:{inj:1, surg:1}},
+        {label:"دنبال تغییر چشمگیر و ماندگار در فرم بدنم هستم", value:"dramatic", score:{inj:0, surg:2}},
+      ]
+    },
+  ];
+
+  const results = {
+    injection:{
+      tag:"نتیجه‌ی راهنمای شما",
+      title:"روش‌های غیرجراحی و آمپول‌های چربی‌سوز، نقطه‌ی شروع خوبی برای شما هستن",
+      match: 82,
+      desc:"بر اساس پاسخ‌هاتون، به نظر می‌رسه حجم چربی موضعی و افتادگی پوست شما در محدوده‌ای هست که روش‌های کم‌تهاجمی‌تر معمولاً برای شروع در نظر گرفته می‌شن. این روش‌ها دوره‌ی نقاهت کوتاه‌تری دارن، اما نتیجه‌ی نهایی و تعداد جلسات لازم رو فقط پزشک متخصص بعد از معاینه مشخص می‌کنه.",
+      points:[
+        "معمولاً دوره‌ی نقاهت کوتاه‌تر و بازگشت سریع‌تر به فعالیت روزمره",
+        "مناسب برای حجم‌های موضعی کوچک تا متوسط با پوست نسبتاً کشسان",
+        "معمولاً به چند جلسه برای مشاهده‌ی نتیجه نیاز داره",
+      ]
+    },
+    combo:{
+      tag:"نتیجه‌ی راهنمای شما",
+      title:"ترکیبی از روش‌ها می‌تونه گزینه‌ی مناسبی برای شما باشه",
+      match: 75,
+      desc:"پاسخ‌های شما نشون می‌ده که ترکیبی از عوامل (حجم چربی، وضعیت پوست و هدف نهایی) دخیل هستن. در چنین شرایطی معمولاً پزشک متخصص بعد از معاینه تصمیم می‌گیره که ترکیب چه روش‌هایی -غیرجراحی یا جراحی- نتیجه‌ی بهتر و پایدارتری براتون رقم می‌زنه.",
+      points:[
+        "ارزیابی حضوری برای تعیین نسبت مناسب بین روش‌های تهاجمی و غیرتهاجمی لازمه",
+        "می‌تونه شامل مرحله‌بندی درمان در طول زمان باشه",
+        "نتیجه‌ی نهایی کاملاً وابسته به شرایط فردی بدن شماست",
+      ]
+    },
+    surgery:{
+      tag:"نتیجه‌ی راهنمای شما",
+      title:"جراحی پیکرتراشی (لیپوماتیک) گزینه‌ای‌ست که ارزش بررسی جدی داره",
+      match: 88,
+      desc:"با توجه به حجم چربی، وضعیت افتادگی پوست و هدفی که توصیف کردید، به نظر می‌رسه روش‌های جراحی معمولاً نتیجه‌ی محسوس‌تر و ماندگارتری برای این نوع شرایط ارائه می‌دن. با این حال، تناسب شما برای جراحی، ریسک‌ها و جزئیات فقط با معاینه‌ی حضوری و بررسی سوابق پزشکی مشخص می‌شه.",
+      points:[
+        "معمولاً برای حجم چربی بیشتر یا افتادگی پوست محسوس‌تر مناسب‌تره",
+        "نیازمند دوره‌ی نقاهت و مراقبت‌های بعد از عمل مشخص هست",
+        "قبل از هر تصمیمی، معاینه، آزمایش‌ها و مشاوره با پزشک الزامیه",
+      ]
+    }
+  };
+
+  // ---------------- State ----------------
+  let step = -1; // -1 = intro
+  let answers = {};
+  const stage = document.getElementById("stage");
+
+  function renderIntro(){
+    stage.innerHTML = `
+      <div class="card fade-in">
+        <div class="silhouette-wrap">${silhouetteSVG([])}</div>
+        <div class="q-title" style="text-align:center; margin-bottom:6px;">۶ سوال کوتاه، ۶۰ ثانیه</div>
+        <p class="sub" style="text-align:center;">پاسخ‌ها کاملاً شخصی و صرفاً برای راهنمایی اولیه‌ی شماست.</p>
+        <button class="start-btn" id="startBtn">شروع تست 🌸</button>
+        <div class="trust-row">
+          <div>🔒 بدون ذخیره‌ی اطلاعات هویتی</div>
+          <div>👩‍⚕️ بر پایه‌ی اصول کلی مراقبت زیبایی</div>
+        </div>
+      </div>
+    `;
+    document.getElementById("startBtn").onclick = ()=>{ step = 0; renderQuestion(); };
+  }
+
+  function litZonesFor(){
+    let zones = new Set();
+    if(answers.zone){
+      const q = questions.find(q=>q.key==="zone");
+      const opt = q.options.find(o=>o.value===answers.zone);
+      if(opt) opt.zone.forEach(z=>zones.add(z));
+    }
+    return [...zones];
+  }
+
+  function renderQuestion(){
+    const q = questions[step];
+    const progressPct = Math.round((step/questions.length)*100);
+    stage.innerHTML = `
+      <div class="progress-label"><span>مرحله ${step+1} از ${questions.length}</span><span>${progressPct}%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+      <div class="card fade-in">
+        <div class="silhouette-wrap">${silhouetteSVG(litZonesFor())}</div>
+        <div class="q-eyebrow">${q.eyebrow}</div>
+        <div class="q-title">${q.title}</div>
+        <div class="options" id="optionsWrap">
+          ${q.options.map((o,i)=>`
+            <button class="opt${answers[q.key]===o.value?' selected':''}" data-value="${o.value}">
+              <span>${o.label}</span>
+              <span class="dot"></span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="nav-row">
+          <button class="btn-ghost" id="backBtn" ${step===0?'disabled':''}>← قبلی</button>
+          <button class="btn-main" id="nextBtn" ${answers[q.key]?'':'disabled'}>${step===questions.length-1?'مشاهده‌ی نتیجه 🌸':'بعدی'}</button>
+        </div>
+      </div>
+    `;
+
+    document.querySelectorAll(".opt").forEach(btn=>{
+      btn.onclick = ()=>{
+        answers[q.key] = btn.dataset.value;
+        renderQuestion();
+      };
+    });
+    document.getElementById("backBtn").onclick = ()=>{ step--; renderQuestion(); };
+    document.getElementById("nextBtn").onclick = ()=>{
+      if(step === questions.length-1){ renderResult(); }
+      else { step++; renderQuestion(); }
+    };
+  }
+
+  function computeResult(){
+    let inj=0, surg=0;
+    questions.forEach(q=>{
+      if(q.key==="zone") return;
+      const val = answers[q.key];
+      const opt = q.options.find(o=>o.value===val);
+      if(opt && opt.score){ inj += opt.score.inj; surg += opt.score.surg; }
+    });
+    const diff = inj - surg;
+    if(diff >= 4) return "injection";
+    if(diff <= -4) return "surgery";
+    return "combo";
+  }
+
+  function renderResult(){
+    const key = computeResult();
+    const r = results[key];
+    stage.innerHTML = `
+      <div class="card fade-in">
+        <span class="result-tag">${r.tag}</span>
+        <div class="result-title">${r.title}</div>
+
+        <div class="match-bar-row">
+          <div class="match-bar-label"><span>میزان تطابق با پاسخ‌های شما</span><span>${r.match}%</span></div>
+          <div class="match-bar"><div class="match-bar-fill" id="matchFill"></div></div>
+        </div>
+
+        <p class="result-desc">${r.desc}</p>
+
+        <ul class="result-list">
+          ${r.points.map(p=>`<li><b>›</b><span>${p}</span></li>`).join("")}
+        </ul>
+
+        <div class="cta-box">
+          <p>برای دریافت مشاوره‌ی تخصصی رایگان و بررسی دقیق شرایط بدنتون، همین حالا به پیج ما پیام بدید 👇</p>
+          <div class="ig-handle">@lipomatic_vira1</div>
+          <br/>
+          <a class="ig-btn" href="https://instagram.com/lipomatic_vira1" target="_blank" rel="noopener">
+            رفتن به پیج اینستاگرام و مشاوره
+          </a>
+        </div>
+
+        <div class="share-row">
+          <button class="share-btn" id="shareBtn">📤 اشتراک‌گذاری نتیجه</button>
+          <button class="share-btn" id="copyBtn">🔗 کپی لینک تست</button>
+        </div>
+
+        <button class="restart-link" id="restartBtn">دوباره تست رو انجام بده</button>
+      </div>
+    `;
+    requestAnimationFrame(()=>{
+      const fill = document.getElementById("matchFill");
+      if(fill) fill.style.width = r.match + "%";
+    });
+
+    document.getElementById("restartBtn").onclick = ()=>{
+      answers = {}; step = -1; renderIntro();
+      window.scrollTo({top:0, behavior:"smooth"});
+    };
+
+    document.getElementById("copyBtn").onclick = ()=>{
+      const url = window.location.href.split("#")[0];
+      copyText(url);
+    };
+
+    document.getElementById("shareBtn").onclick = async ()=>{
+      const shareText = `تست فرم بدن رو انجام دادم و نتیجه‌م این بود: «${r.title}» ✨ تو هم امتحان کن:`;
+      const url = window.location.href.split("#")[0];
+      if(navigator.share){
+        try{
+          await navigator.share({ title: "تست فرم بدن", text: shareText, url });
+        }catch(e){ /* user cancelled */ }
+      } else {
+        copyText(shareText + " " + url);
+      }
+    };
+  }
+
+  function copyText(text){
+    navigator.clipboard.writeText(text).then(()=>{
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 2000);
+    });
+  }
+
+  function silhouetteSVG(litZones){
+    const has = z => litZones.includes(z);
+    return `
+    <svg viewBox="0 0 100 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- head -->
+      <circle cx="50" cy="18" r="14" fill="#E8CFC7"/>
+      <!-- torso -->
+      <path class="zone ${has('arms')?'lit':''}" d="M20 45 Q15 70 20 95 L28 95 Q26 70 30 48 Z" />
+      <path class="zone ${has('arms')?'lit':''}" d="M80 45 Q85 70 80 95 L72 95 Q74 70 70 48 Z" />
+      <path class="zone ${has('belly')?'lit':''}" d="M32 40 Q50 34 68 40 L70 95 Q50 105 30 95 Z" />
+      <!-- legs -->
+      <path class="zone ${has('legs')?'lit':''}" d="M32 96 Q30 150 28 200 L42 200 Q44 150 46 96 Z" />
+      <path class="zone ${has('legs')?'lit':''}" d="M68 96 Q70 150 72 200 L58 200 Q56 150 54 96 Z" />
+    </svg>`;
+  }
+
+  renderIntro();
+})();
+</script>
+</body>
+</html>
